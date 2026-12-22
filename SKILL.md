@@ -1,13 +1,13 @@
 ---
-name: academic-polish
+name: management-academic-polish
 description: Edit English and Chinese management research manuscripts, including strategy, innovation, organization, HR, quantitative empirical and qualitative case studies, and management-focused National Social Science Fund proposals. 润色中英文管理学论文和国社科管理学申请书，保留作者文风、理论构念、机制、统计结果及证据边界。Not for manufacturing findings, detecting authorship, or evading AI-use disclosure.
 license: MIT
 metadata:
   upstream-version: "0.3.3"
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
-# Academic Polish — Management Research
+# Management Academic Polish — Management Research
 
 Improve the clarity and argumentative coherence of management scholarship, without changing the research or silently upgrading the evidence. Management is the default domain, not an incidental example. This skill covers strategy, innovation, organizations, HR, and adjacent social-science research; do not apply engineering benchmarking conventions to management papers.
 
