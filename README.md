@@ -1,9 +1,9 @@
-# Academic Polish
+# Management Academic Polish
 **Bilingual academic editing for management research, with evidence preservation.**
 
 面向中英文学术写作的管理学专用 Agent Skill，重点服务战略与创新管理、组织与人力资源管理、管理学实证研究、案例研究及国家社科基金管理学申请书。
 
-Unlike general-purpose text rewriters, Academic Polish is designed around the conventions of management scholarship: theoretical mechanisms, construct precision, empirical identification, case evidence, and defensible theoretical and practical contributions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
+Unlike general-purpose text rewriters, Management Academic Polish is designed around the conventions of management scholarship: theoretical mechanisms, construct precision, empirical identification, case evidence, and defensible theoretical and practical contributions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
 
 ## Features / 功能
 
@@ -18,12 +18,12 @@ Unlike general-purpose text rewriters, Academic Polish is designed around the co
 Clone into a directory your agent discovers as a skill, e.g. for Codex:
 
 ```bash
-git clone https://github.com/ShellLayer/academic-polish.git ~/.agents/skills/academic-polish
+git clone https://github.com/ShellLayer/management-academic-polish.git ~/.agents/skills/management-academic-polish
 ```
 
-For Claude Code, clone to `~/.claude/skills/academic-polish`. Restart or open a fresh session if skill discovery needs refreshing.
+For Claude Code, clone to `~/.claude/skills/management-academic-polish`. Restart or open a fresh session if skill discovery needs refreshing.
 
-Invoke by name: `$academic-polish` (Codex), or ask your agent to use Academic Polish.
+Invoke by name: `$management-academic-polish` (Codex), or ask your agent to use Management Academic Polish.
 
 Example prompt:
 
