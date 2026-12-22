@@ -1,0 +1,56 @@
+# Academic Polish
+**Bilingual, evidence-preserving academic editing for AI agents.**
+
+面向中英文学术写作的本地 Agent Skill，尤其适用于中文管理学、实证研究、案例研究以及国家社科基金申请书。
+
+Unlike general-purpose text rewriters, Academic Polish protects empirical evidence and scholarly conventions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
+
+## Features / 功能
+
+- **Bilingual routing**: existing English academic-editing guidance plus a dedicated Chinese management/social-science mode.
+- **Section-aware editing**: introduction, hypotheses, empirical methods/results, case studies, discussion, and grant proposals.
+- **Conservative fact gate**: read-only before/after comparison of protected numbers, statistical expressions, citations, labels, policy/project IDs, formula text and user-specified terms; paragraph-level checking.
+- **Offline**: the validation script runs with Python 3's standard library. No network requests or credentials.
+- **Evidence boundaries**: statistical significance does not imply a difference between coefficients; association does not establish causation. Report ambiguities separately instead of silently rewriting conclusions.
+
+## Install
+
+Clone into a directory your agent discovers as a skill, e.g. for Codex:
+
+```bash
+git clone https://github.com/ShellLayer/academic-polish.git ~/.agents/skills/academic-polish
+```
+
+For Claude Code, clone to `~/.claude/skills/academic-polish`. Restart or open a fresh session if skill discovery needs refreshing.
+
+Invoke by name: `$academic-polish` (Codex), or ask your agent to use Academic Polish.
+
+Example prompt:
+
+> 润色下列中文管理学论文结果部分。保留变量含义、样本、系数、显著性和引用，不新增研究结论；如果发现证据或论证问题，单列说明。
+
+## Validate a rewrite
+
+Preserve the original as a separate copy. Run from this repository:
+
+```bash
+python scripts/academic_fact_gate.py before.md after.md --term "探索性创新" --term "利用式创新"
+python scripts/academic_fact_gate.py before.docx after.docx
+python -B tests/test_academic_fact_gate.py
+```
+
+Exit status 0 means all checked token counts and paragraph placements agree; 1 means a detected mismatch; 2 means input/read error. JSON reports missing and added units. A passing gate does **not** validate evidence, statistical identification, or the meaning or assignment of values inside a paragraph. For DOCX, the check reads main-document paragraphs and table text; formulas stored as objects, fields, footnotes, tracked changes, layout and attachments require separate inspection.
+
+## Structure
+
+- `SKILL.md`: entry point and English guidance
+- `references/chinese-management.md`: Chinese social-science guidance
+- `scripts/academic_fact_gate.py`: reproducible read-only validation
+- `tests/test_academic_fact_gate.py`: synthetic regression tests
+- `LICENSE`: upstream MIT license and attribution
+
+## Acknowledgments
+
+This project adapts [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer), v0.3.3 (MIT). The original copyright and license are retained. Its upstream credits include [blader/humanizer](https://github.com/blader/humanizer) and [koaeraser/ARMS](https://github.com/koaeraser/ARMS). Additional design references: [junbolian/Academic-Humanizer](https://github.com/junbolian/Academic-Humanizer), [IA20201/academic-polish-skill](https://github.com/IA20201/academic-polish-skill), [DawnJson/zh-paper-polish](https://github.com/DawnJson/zh-paper-polish), and [xiaofenggan01/aigc-reduce](https://github.com/xiaofenggan01/aigc-reduce). The Chinese management reference and local comparison script are original adaptations inspired by these design ideas, not copies of their code.
+
+Licensed under MIT; see LICENSE. Always follow your target venue's disclosure and research integrity requirements.
