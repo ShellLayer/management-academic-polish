@@ -1,17 +1,17 @@
 ---
 name: management-academic-polish
-description: Edit English and Chinese management research manuscripts, including strategy, innovation, organization, HR, quantitative empirical and qualitative case studies, and management-focused National Social Science Fund proposals. 润色中英文管理学论文和国社科管理学申请书，保留作者文风、理论构念、机制、统计结果及证据边界。Not for manufacturing findings, detecting authorship, or evading AI-use disclosure.
+description: Edit English and Chinese management research manuscripts, including strategy, innovation, organization, HR, quantitative empirical and qualitative case studies, and humanities/social-science grant proposals across disciplines, including NSSF and Ministry of Education humanities and social-science projects. 润色中英文管理学论文及各学科人文社会科学项目申请书，保留作者文风、理论构念、机制、统计结果及证据边界。Not for manufacturing findings, detecting authorship, or evading AI-use disclosure.
 license: MIT
 metadata:
   upstream-version: "0.3.3"
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Management Academic Polish — Management Research
 
-Improve the clarity and argumentative coherence of management scholarship, without changing the research or silently upgrading the evidence. Management is the default domain, not an incidental example. This skill covers strategy, innovation, organizations, HR, and adjacent social-science research; do not apply engineering benchmarking conventions to management papers.
+Improve the clarity and argumentative coherence of management scholarship, without changing the research or silently upgrading the evidence. Management is the primary manuscript domain, including strategy, innovation, organizations and HR. Grant-proposal editing extends to the humanities and social sciences across disciplines. Use the proposal's own discipline, methods, funding program and current application requirements, not management-specific assumptions. Do not apply engineering benchmarking conventions to management papers.
 
-For Chinese manuscripts and NSSF grant proposals, read [references/chinese-management.md](references/chinese-management.md) before editing. For Chinese academic prose use [journal-derived editing patterns](references/journal-patterns.md) to identify each paragraph’s argumentative function, not to imitate phrasing. For English-language management manuscripts, follow the shared standards here and the author's target journal and writing sample. Do not impose a generic journal structure or a STEM-specific grant format. Other disciplines must supply their own conventions.
+For Chinese management manuscripts and humanities/social-science grant proposals, read [references/chinese-management.md](references/chinese-management.md) before editing. For Chinese academic prose use [journal-derived editing patterns](references/journal-patterns.md) to identify each paragraph’s argumentative function, not to imitate phrasing. For English-language management manuscripts, follow the shared standards here and the author's target journal and writing sample. Do not impose a generic journal structure or a STEM-specific grant format. For manuscripts outside management, and for grants in other disciplines, follow the relevant field's conventions; do not force management or quantitative empirical structures.
 
 ## Workflow
 
@@ -28,7 +28,7 @@ For Chinese manuscripts and NSSF grant proposals, read [references/chinese-manag
 - Results: relate every statistical claim to the corresponding model, variable, population, comparison, and unit. Preserve coefficient signs, p-values, confidence intervals, effect sizes, numbers and citations. Association is not causation. One significant coefficient and one nonsignificant coefficient do not by themselves establish a difference. Report uncertainty and null findings faithfully; use the project's agreed reporting thresholds.
 - Qualitative and case research: distinguish observed events, interview testimony, documentary evidence, researcher interpretation, and counterexamples. Preserve sequence, provenance, anonymity and evidence strength. A plausible narrative is not evidence of a mechanism.
 - Discussion: distinguish empirical findings, theoretical implications, limitations, and recommendations. Clarify how evidence changes prior understanding and for which settings it applies. Avoid claims of universal relevance or unsupported policy impact.
-- Proposals: identify the actual practical problem, scholarly question, planned research, feasibility evidence and expected contribution. Do not write expected findings as completed results. For NSSF management proposals use the Chinese reference and current confirmed call requirements; do not import NSF/NIH templates.
+- Proposals: identify the actual practical problem, scholarly question, planned research, feasibility evidence and expected contribution. Do not write expected findings as completed results. For humanities/social-science proposals, including NSSF across disciplines and Ministry of Education humanities/social-science projects, use the Chinese reference and the specific program's current confirmed requirements. Preserve discipline-specific terminology, methods and assessment criteria; do not import NSF/NIH templates or assume all programs share one application structure.
 
 ## Language and argument editing
 
