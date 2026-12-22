@@ -9,6 +9,8 @@ Unlike general-purpose text rewriters, Management Academic Polish is designed ar
 
 - **Bilingual routing**: shared management-research standards in English and Chinese, with a dedicated Chinese academic and grant-writing reference.
 - **Section-aware editing**: introduction, hypotheses, empirical methods/results, case studies, discussion, and grant proposals.
+- **Journal-derived writing patterns**: close reading of management/economics papers, with section-specific checks and contextual exceptions, rather than a blacklist. See [journal examples](references/journal-patterns.md).
+- **Claim–evidence review**: independently annotate each key claim and compare model attribution, direction, certainty, evidence and status; the [claim checker](scripts/review_claims.py) reports annotation differences and missing anchors, not semantic truth.
 - **Conservative fact gate**: read-only before/after comparison of protected numbers, statistical expressions, citations, labels, policy/project IDs, formula text and user-specified terms; paragraph-level checking.
 - **Offline**: the validation script runs with Python 3's standard library. No network requests or credentials.
 - **Evidence boundaries**: statistical significance does not imply a difference between coefficients; association does not establish causation. Report ambiguities separately instead of silently rewriting conclusions.
@@ -36,17 +38,28 @@ Preserve the original as a separate copy. Run from this repository:
 ```bash
 python scripts/academic_fact_gate.py before.md after.md --term "探索性创新" --term "利用式创新"
 python scripts/academic_fact_gate.py before.docx after.docx
-python -B tests/test_academic_fact_gate.py
+python -B -m unittest discover -s tests -v
 ```
 
 Exit status 0 means all checked token counts and paragraph placements agree; 1 means a detected mismatch; 2 means input/read error. JSON reports missing and added units. A passing gate does **not** validate evidence, statistical identification, or the meaning or assignment of values inside a paragraph. For DOCX, the check reads main-document paragraphs and table text; formulas stored as objects, fields, footnotes, tracked changes, layout and attachments require separate inspection.
+
+For high-risk revisions, [claim review](references/claim-review.md) compares independently prepared, source-anchored annotations:
+
+```bash
+python scripts/review_claims.py before.md after.md before_claims.json after_claims.json
+```
+The test suite includes literal fact changes plus claim-ledger cases (e.g., coefficients swapped within a paragraph, planned activities rewritten as completed, and permitted paragraph reordering). See [comparative design audit](references/design-references.md) for sources and evaluation limits. A matching annotation is not verification of truth or completeness.
 
 ## Structure
 
 - `SKILL.md`: management-specific entry point and English/Chinese routing
 - `references/chinese-management.md`: Chinese management research and NSSF guidance
+- `references/journal-patterns.md`: journal-based Chinese argumentative and stylistic guidance
+- `references/claim-review.md`: claim ledger workflow and schema
+- `references/design-references.md`: open-source projects, design choices and evaluation plan
+- `scripts/review_claims.py`: independent annotation comparison
 - `scripts/academic_fact_gate.py`: reproducible read-only validation
-- `tests/test_academic_fact_gate.py`: synthetic regression tests
+- `tests/`: synthetic regression tests
 - `LICENSE`: upstream MIT license and attribution
 
 ## Acknowledgments

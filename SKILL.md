@@ -4,21 +4,21 @@ description: Edit English and Chinese management research manuscripts, including
 license: MIT
 metadata:
   upstream-version: "0.3.3"
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 # Management Academic Polish — Management Research
 
 Improve the clarity and argumentative coherence of management scholarship, without changing the research or silently upgrading the evidence. Management is the default domain, not an incidental example. This skill covers strategy, innovation, organizations, HR, and adjacent social-science research; do not apply engineering benchmarking conventions to management papers.
 
-For Chinese manuscripts and NSSF grant proposals, read [references/chinese-management.md](references/chinese-management.md) before editing. For English-language management manuscripts, follow the shared standards here and the author's target journal and writing sample. Do not impose a generic journal structure or a STEM-specific grant format. Other disciplines must supply their own conventions.
+For Chinese manuscripts and NSSF grant proposals, read [references/chinese-management.md](references/chinese-management.md) before editing. For Chinese academic prose use [journal-derived editing patterns](references/journal-patterns.md) to identify each paragraph’s argumentative function, not to imitate phrasing. For English-language management manuscripts, follow the shared standards here and the author's target journal and writing sample. Do not impose a generic journal structure or a STEM-specific grant format. Other disciplines must supply their own conventions.
 
 ## Workflow
 
 1. Establish whether the author wants copyediting, substantive argument review, or drafting. Identify the document type, target publication, and available evidence. Read the author's own writing sample if supplied.
 2. Preserve a before copy for substantive edits. Identify constructs, hypotheses, variables, findings, citations, tables, model references, and any unresolved evidence questions. Treat them as protected.
-3. Edit within the agreed scope. For ordinary polishing, improve wording, local coherence, transitions, paragraph logic, and scholarly register; do not silently rewrite theory, hypotheses, methods, results, or contributions. If an argument needs new evidence or a different claim, flag it separately for author review.
-4. Compare before and after, including the [local fact gate](scripts/academic_fact_gate.py) where practical, then inspect semantic consistency. Return the requested revision and a concise note on consequential changes or unresolved evidence issues.
+3. For substantial or high-risk edits, construct the original claim ledger before rewriting and independently annotate the revised claims using [claim–evidence review](references/claim-review.md). Track evidence and statistical attribution, not just numbers. Edit within the agreed scope. For ordinary polishing, improve wording, local coherence, transitions, paragraph logic, and scholarly register; do not silently rewrite theory, hypotheses, methods, results, or contributions. If an argument needs new evidence or a different claim, flag it separately for author review.
+4. Compare before and after, including the [local fact gate](scripts/academic_fact_gate.py) and [claim ledger comparison](scripts/review_claims.py) when appropriate, then inspect semantic consistency. Never label annotations matching as verified factual accuracy. Return the requested revision and a concise note on consequential changes or unresolved evidence issues.
 
 ## Management research standards
 
@@ -52,6 +52,8 @@ Before delivery, independently check claim subject, direction, negation, qualifi
 
 Output the revised text in the author's requested format. Report unresolved substantive problems separately. Prefer a brief meaningful change report to an exhaustive list of minor edits.
 
+For substantive problem reporting, cite the location, why the problem matters, how to correct it and what remains uncertain. Leave clear original prose unchanged. Do not quantify stylistic quality with arbitrary bans or AI scores.
+
 ## Attribution
 
-Adapted from AIScientists-Dev/academic-humanizer v0.3.3 (MIT); upstream copyright and attribution are retained in LICENSE and README.md. Management-specific scope, empirical guardrails and validation are original adaptations.
+Adapted from AIScientists-Dev/academic-humanizer v0.3.3 (MIT); upstream copyright and attribution are retained in LICENSE and README.md. Management-specific scope, empirical guardrails and validation are original adaptations. See [design references](references/design-references.md) for the comparative audit and assessment plan.
