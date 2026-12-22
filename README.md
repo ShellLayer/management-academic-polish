@@ -1,13 +1,13 @@
 # Management Academic Polish
-**Bilingual academic editing for management research, with evidence preservation.**
+**Bilingual academic editing for management research and humanities/social-science grant proposals, with evidence preservation.**
 
-面向中英文学术写作的管理学专用 Agent Skill，重点服务战略与创新管理、组织与人力资源管理、管理学实证研究、案例研究及国家社科基金管理学申请书。
+面向中英文学术写作的管理学专用 Agent Skill，重点服务战略与创新管理、组织与人力资源管理、管理学实证研究、案例研究，以及各学科人文社会科学研究项目申请书（含国家社科基金、教育部人文社科等）。
 
 Unlike general-purpose text rewriters, Management Academic Polish is designed around the conventions of management scholarship: theoretical mechanisms, construct precision, empirical identification, case evidence, and defensible theoretical and practical contributions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
 
 ## Features / 功能
 
-- **Bilingual routing**: shared management-research standards in English and Chinese, with a dedicated Chinese academic and grant-writing reference.
+- **Bilingual routing**: shared management-research standards in English and Chinese, with dedicated guidance for Chinese management papers and humanities/social-science grant applications.
 - **Section-aware editing**: introduction, hypotheses, empirical methods/results, case studies, discussion, and grant proposals.
 - **Journal-derived writing patterns**: close reading of management/economics papers, with section-specific checks and contextual exceptions, rather than a blacklist. See [journal examples](references/journal-patterns.md).
 - **Claim–evidence review**: independently annotate each key claim and compare model attribution, direction, certainty, evidence and status; the [claim checker](scripts/review_claims.py) reports annotation differences and missing anchors, not semantic truth.
