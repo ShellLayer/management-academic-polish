@@ -4,7 +4,7 @@ description: Edit English and Chinese management research manuscripts, including
 license: MIT
 metadata:
   upstream-version: "0.3.3"
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Management Academic Polish — Management Research
@@ -19,6 +19,13 @@ For Chinese management manuscripts and humanities/social-science grant proposals
 2. Preserve a before copy for substantive edits. Identify constructs, hypotheses, variables, findings, citations, tables, model references, and any unresolved evidence questions. Treat them as protected.
 3. For substantial or high-risk edits, construct the original claim ledger before rewriting and independently annotate the revised claims using [claim–evidence review](references/claim-review.md). Track evidence and statistical attribution, not just numbers. Edit within the agreed scope. For ordinary polishing, improve wording, local coherence, transitions, paragraph logic, and scholarly register; do not silently rewrite theory, hypotheses, methods, results, or contributions. If an argument needs new evidence or a different claim, flag it separately for author review.
 4. Compare before and after, including the [local fact gate](scripts/academic_fact_gate.py) and [claim ledger comparison](scripts/review_claims.py) when appropriate, then inspect semantic consistency. Never label annotations matching as verified factual accuracy. Return the requested revision and a concise note on consequential changes or unresolved evidence issues.
+
+## Before approving a revision
+
+- Read the revised passage without its notes. Keep statistical results, interpretations and proposed explanations distinguishable in the prose. When a comparison lacks support, retain the original claim for author review, give a narrower alternative and name the missing test. Do not silently delete or approve it.
+- Map each task to its stated method before merging clauses. Keep an unassigned task separate. Distinguish an open question, choosing a criterion, taking a measurement, reporting a finding and making a commitment.
+- Compare what each hedge, quantifier and negation modifies. Preserve meaningful questions, contrasts, disciplinary phrasing and the author's rhythm. Leave an effective passage unchanged.
+- Keep manuscripts, excerpts, annotations and checker output private. Use independent synthetic fixtures for shared examples and tests.
 
 ## Management research standards
 
@@ -46,7 +53,7 @@ Use the script from the skill directory for substantive edits to Markdown, UTF-8
 python scripts/academic_fact_gate.py before.md after.md --term "exploratory innovation" --term "exploitative innovation"
 ```
 
-The read-only gate checks protected token counts and paragraph placements. Exit 0 = checked items agree, 1 = discrepancy, 2 = read/input error. It cannot validate statistical identification, assign numbers to constructs, interpret causality, or establish semantic equivalence. DOCX checks cover main-document paragraphs and table text, not every field, equation object, footnote, tracked change or layout. For authorized restructuring, citation-format changes or terminology changes, log the intended differences and verify them individually; never treat a failed gate as a pass.
+Inspect both `literal_match` (protected counts and placement after normalization) and `review_flags` (paragraph-level cues, primarily Chinese). Exit 0 = no detected differences or flags, 1 = discrepancy or review cue, 2 = read/input error. Check every flag against the source and document legitimate edits. Keep the claim review separate. It cannot validate statistical identification, assign numbers to constructs, interpret causality, or establish semantic equivalence. DOCX checks cover main-document paragraphs and table text, not every field, equation object, footnote, tracked change or layout. For authorized restructuring, citation-format changes or terminology changes, log the intended differences and verify them individually; never treat a failed gate as a pass.
 
 Before delivery, independently check claim subject, direction, negation, qualifiers, time, comparative reference, evidence linkage, and conclusion strength. For quantitative work, cross-check important results with the supplied tables/models; if evidence is absent, say it cannot be verified. No invented numbers, findings, references, policies, cases, or sources.
 

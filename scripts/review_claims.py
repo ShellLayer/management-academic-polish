@@ -5,15 +5,54 @@ annotations. A matching ledger still requires human/agent semantic review.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
-from academic_fact_gate import read_document
+
+if __package__:
+    from .review_signals import series, signals
+    from .academic_fact_gate import read_document
+else:
+    from review_signals import series, signals
+    from academic_fact_gate import read_document
 
 # These fields belong to the same claim, not merely to the same paragraph.
 FIELDS = ("actor", "relation", "outcome", "scope", "direction", "certainty",
           "stage", "evidence", "statistics")
 STAGES = {"observed", "inferred", "hypothesized", "planned", "recommended",
           "reported", "not_applicable", "unknown"}
+
+OPTIONAL = ("method", "task", "speech_act", "qualifies", "source_role")
+
+
+def check_binding(row, paragraph):
+    """An optional value locator for a single ordered list in a paragraph."""
+    binding = row.get("binding")
+    if "binding" not in row:
+        return []
+    if not isinstance(binding, dict):
+        return ["invalid_binding"]
+    field = binding.get("statistic")
+    label = binding.get("variable")
+    source = binding.get("source")
+    pos = binding.get("position")
+    stats = row.get("statistics")
+    if (not all(isinstance(x, str) and x.strip() for x in (label, source, field))
+            or type(pos) is not int or pos < 1 or not isinstance(stats, dict)
+            or field not in stats):
+        return ["invalid_binding"]
+    issues = []
+    if source not in paragraph:
+        issues.append("source_not_found")
+    if label not in row["quote"]:
+        issues.append("variable_not_found")
+    lists = series(row["quote"])
+    if len(lists) != 1 or pos > len(lists[0]):
+        issues.append("ambiguous_series")
+    elif lists[0][pos-1] != stats[field]:
+        issues.append("value_position_mismatch")
+    return issues
+
 
 def inspect(doc, rows):
     if not isinstance(rows, list):
@@ -36,7 +75,7 @@ def inspect(doc, rows):
                 and any(v == "unknown" for v in row[field].values())
             ):
                 problems.append({"claim": key, "field": field, "issue": "missing_or_unknown"})
-        if row.get("stage") not in STAGES:
+        if not isinstance(row.get("stage"), str) or row["stage"] not in STAGES:
             problems.append({"claim": key, "field": "stage", "issue": "invalid_stage"})
         if not isinstance(row.get("statistics"), dict):
             problems.append({"claim": key, "field": "statistics", "issue": "must_be_object"})
@@ -49,25 +88,51 @@ def inspect(doc, rows):
             or not isinstance(quote, str) or not quote.strip()
             or quote not in doc[para-1]):
             problems.append({"claim": key, "field": "quote", "issue": "anchor_not_found"})
+        else:
+            if doc[para-1].count(quote) > 1:
+                problems.append({"claim": key, "field": "quote", "issue": "ambiguous_anchor"})
+            for issue in check_binding(row, doc[para-1]):
+                problems.append({"claim": key, "field": "binding", "issue": issue})
+            stats = row.get("statistics")
+            if isinstance(stats, dict):
+                for k, value in stats.items():
+                    if isinstance(value, str) and re.fullmatch(r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)%?", value):
+                        if not re.search(r"(?<![\d.+−-])" + re.escape(value) + r"(?!\d|\.\d|%)", quote):
+                            problems.append({"claim": key, "field": k, "issue": "value_not_in_quote"})
+        for field in OPTIONAL:
+            if field in row and (not isinstance(row[field], str) or row[field].strip() in ("", "unknown")):
+                problems.append({"claim": key, "field": field, "issue": "missing_or_unknown"})
     return indexed, problems
 
 def compare_claims(before_doc, after_doc, before_rows, after_rows):
     b, bp = inspect(before_doc, before_rows)
     a, ap = inspect(after_doc, after_rows)
     changes = []
+    flags = []
     for key in sorted(b.keys() | a.keys()):
         if key not in b or key not in a:
             changes.append({"claim": key, "issue": "claim_added" if key not in b else "claim_missing"})
             continue
-        for k in FIELDS:
+        left, right = b[key].get("quote"), a[key].get("quote")
+        if isinstance(left, str) and isinstance(right, str):
+            rules = signals(left, right)
+            if rules:
+                flags.append({"claim": key, "rules": rules})
+        if ("binding" in b[key]) != ("binding" in a[key]):
+            flags.append({"claim": key, "rules": ["binding_coverage"]})
+        elif isinstance(b[key].get("binding"), dict) and isinstance(a[key].get("binding"), dict):
+            for field in ("variable", "statistic", "source", "position"):
+                if b[key]["binding"].get(field) != a[key]["binding"].get(field):
+                    flags.append({"claim": key, "rules": ["binding_" + field]})
+        for k in FIELDS + OPTIONAL:
             if b[key].get(k) != a[key].get(k):
                 changes.append({"claim": key, "field": k, "before": b[key].get(k), "after": a[key].get(k)})
     status = "ANNOTATION_DELTA" if changes else (
-        "REVIEW_REQUIRED" if bp or ap or not b else "ANNOTATIONS_MATCH")
-    return {"status": status, "changes": changes,
+        "REVIEW_REQUIRED" if bp or ap or flags or not b else "ANNOTATIONS_MATCH")
+    return {"status": status, "changes": changes, "review_flags": flags,
             "before_annotation_issues": bp, "after_annotation_issues": ap,
             "claims_before": len(b), "claims_after": len(a),
-            "scope": "Checks literal anchors and supplied fields only; independent annotation completeness, meaning, evidence and factual truth still require review."}
+            "scope": "Checks supplied fields, anchors, numeric bindings and local review cues; independent annotation completeness, meaning, evidence and factual truth still require review."}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

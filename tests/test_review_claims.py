@@ -22,7 +22,10 @@ class ClaimTests(unittest.TestCase):
     def test_same_paragraph_swapped_coefficients(self):
         b="模型1 β=0.21；模型2 β=0.08"
         a="模型1 β=0.08；模型2 β=0.21"
-        self.assertTrue(compare([b],[a])["passed"])
+        gate = compare([b], [a])
+        self.assertTrue(gate["literal_match"])
+        self.assertFalse(gate["passed"])
+        self.assertIn("model_value", gate["review_flags"][0]["rules"])
         x = [row("A","模型1 β=0.21",statistics={"coefficient":"0.21"}),
              row("B","模型2 β=0.08",evidence="模型2",statistics={"coefficient":"0.08"})]
         y = [row("A","模型1 β=0.08",statistics={"coefficient":"0.08"}),
@@ -50,8 +53,8 @@ class ClaimTests(unittest.TestCase):
         x=row("A","A",actor="unknown")
         self.assertEqual(compare_claims(["A"],["A"],[x],[x])["status"],"REVIEW_REQUIRED")
     def test_reorder(self):
-        x=[row("A","句一"),row("B","句二",paragraph=2)]
-        y=[row("A","句一",paragraph=2),row("B","句二")]
+        x=[row("A","句一",statistics={}),row("B","句二",paragraph=2,statistics={})]
+        y=[row("A","句一",paragraph=2,statistics={}),row("B","句二",statistics={})]
         self.assertEqual(compare_claims(["句一","句二"],["句二","句一"],x,y)["status"],"ANNOTATIONS_MATCH")
     def test_duplicate_id(self):
         with self.assertRaises(ValueError):

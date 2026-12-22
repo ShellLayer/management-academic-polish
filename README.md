@@ -5,6 +5,10 @@
 
 Unlike general-purpose text rewriters, Management Academic Polish is designed around the conventions of management scholarship: theoretical mechanisms, construct precision, empirical identification, case evidence, and defensible theoretical and practical contributions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
 
+## 0.2.2
+
+Review which claim each result supports, which task each method covers, and what each qualifier modifies. Preserve the distinction between questions, measurement choices and results. Keep private drafts and reports outside the repository. Use synthetic tests only.
+
 ## Features / 功能
 
 - **Bilingual routing**: shared management-research standards in English and Chinese, with dedicated guidance for Chinese management papers and humanities/social-science grant applications.
@@ -41,7 +45,7 @@ python scripts/academic_fact_gate.py before.docx after.docx
 python -B -m unittest discover -s tests -v
 ```
 
-Exit status 0 means all checked token counts and paragraph placements agree; 1 means a detected mismatch; 2 means input/read error. JSON reports missing and added units. A passing gate does **not** validate evidence, statistical identification, or the meaning or assignment of values inside a paragraph. For DOCX, the check reads main-document paragraphs and table text; formulas stored as objects, fields, footnotes, tracked changes, layout and attachments require separate inspection.
+Exit 0 means no difference or cue was detected. Exit 1 indicates a difference or review cue. Exit 2 indicates an input/read error. Inspect `literal_match`, missing and added items, and `review_flags` separately. The latter includes paragraph numbers and heuristic rule names for ordered lists, model or group attribution, source roles, method scope and other cues, mainly in Chinese. Rephrasing may trigger a cue. A cue requests review. Some simple counts and approximate quantities are normalized, while explicit `--term` arguments always use exact counts. A passing gate does **not** validate evidence, statistical identification, or the meaning or assignment of values inside a paragraph. For DOCX, the check reads main-document paragraphs and table text; formulas stored as objects, fields, footnotes, tracked changes, layout and attachments require separate inspection.
 
 For high-risk revisions, [claim review](references/claim-review.md) compares independently prepared, source-anchored annotations:
 
@@ -57,7 +61,8 @@ The test suite includes literal fact changes plus claim-ledger cases (e.g., coef
 - `references/journal-patterns.md`: journal-based Chinese argumentative and stylistic guidance
 - `references/claim-review.md`: claim ledger workflow and schema
 - `references/design-references.md`: open-source projects, design choices and evaluation plan
-- `scripts/review_claims.py`: independent annotation comparison
+- `scripts/review_claims.py`: annotation comparison and optional ordered-value binding checks
+- `scripts/review_signals.py`: local cues shared by both checkers
 - `scripts/academic_fact_gate.py`: reproducible read-only validation
 - `tests/`: synthetic regression tests
 - `LICENSE`: upstream MIT license and attribution
