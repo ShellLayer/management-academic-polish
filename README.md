@@ -1,13 +1,13 @@
 # Academic Polish
-**Bilingual, evidence-preserving academic editing for AI agents.**
+**Bilingual academic editing for management research, with evidence preservation.**
 
-面向中英文学术写作的本地 Agent Skill，尤其适用于中文管理学、实证研究、案例研究以及国家社科基金申请书。
+面向中英文学术写作的管理学专用 Agent Skill，重点服务战略与创新管理、组织与人力资源管理、管理学实证研究、案例研究及国家社科基金管理学申请书。
 
-Unlike general-purpose text rewriters, Academic Polish protects empirical evidence and scholarly conventions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
+Unlike general-purpose text rewriters, Academic Polish is designed around the conventions of management scholarship: theoretical mechanisms, construct precision, empirical identification, case evidence, and defensible theoretical and practical contributions. It helps authors improve clarity, coherence, and voice without silently changing results, references, constructs, or the strength of claims. It does not infer authorship, guarantee detector scores, or replace journal-specific AI-use disclosure.
 
 ## Features / 功能
 
-- **Bilingual routing**: existing English academic-editing guidance plus a dedicated Chinese management/social-science mode.
+- **Bilingual routing**: shared management-research standards in English and Chinese, with a dedicated Chinese academic and grant-writing reference.
 - **Section-aware editing**: introduction, hypotheses, empirical methods/results, case studies, discussion, and grant proposals.
 - **Conservative fact gate**: read-only before/after comparison of protected numbers, statistical expressions, citations, labels, policy/project IDs, formula text and user-specified terms; paragraph-level checking.
 - **Offline**: the validation script runs with Python 3's standard library. No network requests or credentials.
@@ -43,8 +43,8 @@ Exit status 0 means all checked token counts and paragraph placements agree; 1 m
 
 ## Structure
 
-- `SKILL.md`: entry point and English guidance
-- `references/chinese-management.md`: Chinese social-science guidance
+- `SKILL.md`: management-specific entry point and English/Chinese routing
+- `references/chinese-management.md`: Chinese management research and NSSF guidance
 - `scripts/academic_fact_gate.py`: reproducible read-only validation
 - `tests/test_academic_fact_gate.py`: synthetic regression tests
 - `LICENSE`: upstream MIT license and attribution
